@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>REGISTRO</h1>
+
+    <form id="formulario">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre">
+
+        <label for="apellido">Apellido:</label>
+        <input type="text" id="apellido" name="apellido">
+
+        <label for="fechanac">Fecha de Nacimiento:</label>
+        <input type="date" id="fechanac" name="fechanac">
+
+        <input type="submit" value="Enviar">
+        <textarea id="comments" name="comments" rows="5" cols="30"></textarea>
+    </form>
+
+    <script>
+        document.getElementById("formulario").addEventListener("submit", function(event) {
+            event.preventDefault(); 
+
+            const nombre = document.getElementById("nombre").value;
+            const apellido = document.getElementById("apellido").value;
+            const fechanac = document.getElementById("fechanac").value;
+
+
+            //Se descompone la fechibiri :) 
+            const [ano, mes, dia] = fechanac.split("-");
+
+            //Mi puerto
+            fetch(`http://localhost:8086/miservlet1?nombre=${encodeURIComponent(nombre)}&apellido=${encodeURIComponent(apellido)}&fechanac=${encodeURIComponent(fechanac)}&ano=${encodeURIComponent(ano)}&mes=${encodeURIComponent(mes)}&dia=${encodeURIComponent(dia)}`)
+
+            .then(response => response.text())
+            .then(datos => {
+            document.getElementById("comments").value = datos;
+            })
+            .catch(error => console.error("Error:", error));
+        });
+    </script>
+</body>
+</html>
